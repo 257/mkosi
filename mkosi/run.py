@@ -677,7 +677,7 @@ def sandbox_cmd(
                     "--overlay", Path("/") / d,
                 ]  # fmt: skip
             else:
-                cmdline += ["--ro-bind", tools / d, Path("/") / d]
+                cmdline += ["--bind", tools / d, Path("/") / d]
 
         for d in (
             "bin",
@@ -738,7 +738,7 @@ def sandbox_cmd(
             # from the tools tree as well if they exists since those are directly related to /usr.
             for p in (Path("etc/alternatives"), Path("etc/ld.so.cache")):
                 if (tools / p).exists():
-                    cmdline += ["--ro-bind", tools / p, Path("/") / p]
+                    cmdline += ["--bind", tools / p, Path("/") / p]
 
             if network:
                 cmdline += finalize_resolverdir_mounts()
