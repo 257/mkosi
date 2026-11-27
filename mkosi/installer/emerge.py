@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: LGPL-2.1+
 import contextlib
+import subprocess
 import sys
 from collections.abc import Generator, Sequence
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from mkosi.config import Config, OutputFormat
 from mkosi.context import Context
@@ -218,8 +219,16 @@ class Emerge(PackageManager):
         *,
         apivfs: bool = True,
         allow_downgrade: bool = False,
+        reinstall: bool = False,
     ) -> None:
         cls.invoke(context, (), packages, apivfs=apivfs)
+
+        if reinstall:
+            result = cls.invoke(
+                    context,
+                    ["--nodeps", *packages],
+                    stdout=subprocess.PIPE,
+            )
 
     @classmethod
     def remove(
