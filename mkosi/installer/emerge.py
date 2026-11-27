@@ -201,7 +201,8 @@ class Emerge(PackageManager):
         # 3. @mkosi, defined here: mkosi.sandbox/installroot/etc/portage/sets/mkosi
         for f in (["--oneshot", "sys-apps/portage"],
                   ["--update", "--newuse", "--deep", "--changed-use", "--with-bdeps=y", "@world", "@mkosi"],
-                  ["@preserved-rebuild"]):
+                  ["@preserved-rebuild"],
+                  ["--depclean", "--backtrack=4"]):
             run([*cls.cmd(context, Path("/")), *f,], sandbox=cls.sandbox(context, apivfs=True),
                 env=context.config.environment)
 
