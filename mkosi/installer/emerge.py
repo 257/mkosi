@@ -191,6 +191,11 @@ class Emerge(PackageManager):
         if context.config.output_format == OutputFormat.confext:
             return
 
+        # gentoo and most overlays are on git
+        # cave-in and install git until upstream includes it in stage3
+        # this is required for fully automated builds
+        run([*cls.cmd(context, Path("/")), "--noreplace", "dev-vcs/git"],
+            sandbox=cls.sandbox(context, apivfs=True), env=context.config.environment)
         for cmd in [["emaint", "sync", "--allrepos"],
                     ["emaint", "all", "--fix", "--yes"]]:
             run(cmd, sandbox=cls.sandbox(context, apivfs=True),
