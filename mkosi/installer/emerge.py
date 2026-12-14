@@ -192,9 +192,9 @@ class Emerge(PackageManager):
             return
 
         for cmd in [["emaint", "sync", "--allrepos"],
-                    ["emaint", "all", "--fix", "--yes"],
-                    ["emaint", "binhost", "--fix", "--yes"]]:
-            run(cmd, sandbox=cls.sandbox(context, apivfs=True), env=context.config.environment)
+                    ["emaint", "all", "--fix", "--yes"]]:
+            run(cmd, sandbox=cls.sandbox(context, apivfs=True),
+                env=context.config.environment)
 
         # TODO: document 2+1 magic/undocumented things here:
         # 1. mkosi.sandbox/installroot
